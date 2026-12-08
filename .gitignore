@@ -1,0 +1,11 @@
+/dist/
+/.deps/
+/self-smoke-*/
+*.exe
+*.dll
+*.zip
+*.pdb
+*.dpapi
+*.dpapi.tmp
+.env*
+*.log

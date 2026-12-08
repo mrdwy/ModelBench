@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" class="widget">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelBench · 模型测试台</title><link rel="stylesheet" href="ui.css"><script src="ui.js" defer></script>
+</head>
+<body><main>
+<header class="masthead">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2.5-6 4.5 12 2.5-6H21" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="overline">MODELBENCH / DESKTOP</span><h1>模型测试台</h1></div></div>
+  <span id="widget-title" class="widget-title">鹦鹉测试 · 当前结果</span>
+  <div class="window-controls"><button id="open-settings" class="detail-only" aria-haspopup="dialog">设置</button><button class="pin detail-only" id="pin" aria-pressed="true">◈ <span id="pin-label">置顶中</span></button><button id="size" title="切换桌面挂件和大窗口">展开</button></div>
+</header>
+<section class="toolbar detail-only">
+  <div class="tabs" aria-label="测试类型" role="group"><button id="tab-pelican" aria-pressed="true">鹦鹉测试</button><button id="tab-candy" aria-pressed="false">糖果测试</button></div>
+  <div class="actions"><button id="prompt" class="quiet">查看提示词</button><button id="cancel" hidden>取消</button><button class="primary" id="run" disabled><span aria-hidden="true">▶</span> 开始测试</button></div>
+</section>
+<div class="status detail-only" id="status" role="status"><span class="dot"></span><span id="status-text">就绪 · 点击开始才会请求 API</span></div>
+<section class="layout">
+  <aside class="history surface detail-only"><header><div><span class="overline">RUN HISTORY</span><h2>本次记录</h2></div><span class="count" id="count">0</span></header><div class="history-list" id="history"></div></aside>
+  <section class="comparison" aria-label="结果对照">
+    <article class="surface result-card">
+      <header class="detail-only"><div><span class="overline">MODEL OUTPUT</span><h2 id="output-title">本次生成</h2></div><div class="compact" id="output-actions" hidden><button id="output-source" title="查看生成的 HTML">源码</button><button id="output-save" title="保存生成的 HTML">保存</button></div></header>
+      <div class="stage blank" id="output-stage"></div><div class="meta detail-only" id="output-meta">尚未发起测试</div>
+      <p class="self-summary" id="self-summary" role="status" hidden></p>
+    </article>
+    <article class="surface result-card reference detail-only">
+      <header><div><span class="overline">LOCAL REFERENCE</span><h2>本地参考</h2></div><div class="compact" id="ref-actions"><button id="ref-source" title="查看参考 HTML">源码</button></div></header>
+      <div class="stage" id="ref-stage"></div><div class="meta" id="ref-meta">用户提供的 gpt-6.2-astra 样例 · 不消耗 API</div>
+    </article>
+  </section>
+</section>
+<footer class="detail-only"><span>MCP 提交后自动更新 · 本机结果</span><span>HTML 预览隔离 · 不加载外部资源</span></footer>
+</main>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="dialog-bar"><h2 id="settings-title">API 设置</h2><button id="settings-cancel" type="button">关闭</button></div>
+  <form id="api-form" autocomplete="off">
+    <label>API 地址<input required id="endpoint" placeholder="https://api.example.com/v1" spellcheck="false"></label>
+    <label>API Key<input required id="key" type="password" placeholder="仅用于本次桌面会话" spellcheck="false"></label>
+    <label>接口格式<select id="mode"><option value="chat">Chat Completions</option><option value="responses">Responses</option></select></label>
+    <div class="model-entry"><label>模型 ID<input required id="model" placeholder="可手填或从列表选择" spellcheck="false" maxlength="200"></label><button id="fetch-models" type="button">拉取模型</button></div>
+    <label id="model-choices" hidden>已拉取的模型<select id="model-select"></select></label>
+    <p id="models-status" role="status">使用当前地址和 Key 拉取模型，不会发起生成请求。</p>
+    <p>API 设置仅用于本次桌面测试，退出后不保留。通过 MCP 提交结果无需填写。</p>
+    <div class="settings-actions"><button class="primary" type="submit">应用设置</button></div>
+  </form>
+</dialog>
+<dialog id="dialog"><div class="dialog-bar"><h2 id="dialog-title"></h2><button id="dialog-close">关闭</button></div><textarea id="dialog-text" readonly spellcheck="false" aria-labelledby="dialog-title"></textarea><p>可选中文字后使用 Ctrl+C 复制。</p></dialog>
+</body></html>
